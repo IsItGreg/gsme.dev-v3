@@ -1,4 +1,10 @@
-import { Gi3dHammer, GiBookPile, GiPaperFrog, GiToaster } from "react-icons/gi";
+import {
+  Gi3dHammer,
+  GiBookPile,
+  GiCyberEye,
+  GiPaperFrog,
+  GiToaster,
+} from "react-icons/gi";
 
 export default function Work() {
   return (
@@ -11,10 +17,25 @@ export default function Work() {
       </div>
       <div className="mx-auto mt-20 grid w-auto max-w-3xl gap-x-4 gap-y-6 sm:grid-cols-2">
         <Card
-          company="Toast"
-          role="Fontend Engineer II"
-          start="Jun 2024"
+          company="Arkham"
+          role="Frontend Engineer"
+          start="Jul 2025"
           end="Present"
+          description="Building out interfaces to help users identify traders with insider knowledge and track anonymous transactions on chain."
+          color={{
+            border: "border-blue-600",
+            hoverBg: "hover:bg-blue-600",
+            hoverText: "hover:text-white",
+            iconColor: "text-white",
+          }}
+          url="https://arkm.com/"
+          icon={<GiCyberEye className="h-10 w-10 rotate-[155deg]" />}
+        />
+        <Card
+          company="Toast"
+          role="Fontend Engineer"
+          start="Jun 2024"
+          end="Jul 2025"
           description="Working on the Toast.org team to bring new features to restaurants with a focus on sustainability, reducing food waste, and giving back to local communities."
           color={{
             border: "border-orange-600",
