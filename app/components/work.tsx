@@ -21,7 +21,7 @@ export default function Work() {
           role="Frontend Engineer"
           start="Jul 2025"
           end="Present"
-          description="Building out interfaces to help users identify traders with insider knowledge and track anonymous transactions on chain."
+          description="Arkham makes blockchain data more accessible by connecting on-chain activity to real-world people and organizations. I work across the platform, building new features and making complex data easier to explore."
           color={{
             border: "border-blue-600",
             hoverBg: "hover:bg-blue-600",

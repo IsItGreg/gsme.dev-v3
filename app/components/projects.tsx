@@ -1,136 +1,249 @@
-import { GiDragonOrb, GiMaze, GiMonaLisa, GiTomato } from "react-icons/gi";
+import {
+  GiDirectionSigns,
+  GiDragonOrb,
+  GiMaze,
+  GiMonaLisa,
+  GiPeriscope,
+  GiPiggyBank,
+  GiToolbox,
+} from "react-icons/gi";
+
+const featured = [
+  {
+    title: "Mission Colors",
+    description:
+      "A small Mac app to differentiate applications in Mission Control with colors and icons.",
+    repo: "mission-colors",
+    Icon: GiDirectionSigns,
+    iconHover:
+      "group-hover:text-indigo-600 group-focus-visible:text-indigo-600",
+    hover: "group-hover:text-indigo-700 group-focus-visible:text-indigo-700",
+  },
+  {
+    title: "Gregular Ledger",
+    description:
+      "A local budgeting tool designed around my preferred approach to tracking finances.",
+    repo: "gregular-ledger",
+    Icon: GiPiggyBank,
+    iconHover: "group-hover:text-pink-500 group-focus-visible:text-pink-500",
+    hover: "group-hover:text-pink-700 group-focus-visible:text-pink-700",
+  },
+  {
+    title: "ShiftView",
+    description:
+      "Inspired by Arc's Peek, with link previews for Dia and Chrome that keep you signed in.",
+    repo: "shiftview",
+    Icon: GiPeriscope,
+    iconHover: "group-hover:text-cyan-700 group-focus-visible:text-cyan-700",
+    hover: "group-hover:text-cyan-700 group-focus-visible:text-cyan-700",
+  },
+] as const;
+
+const chromeTools = [
+  {
+    title: "WCAG Contrast Checker",
+    description: "Highlights text with low contrast.",
+    repo: "wcag-contrast-checker",
+    storeUrl:
+      "https://chromewebstore.google.com/detail/wcag-contrast-checker/fgfjicgplmalpaclneggpdjjjdhoieip",
+  },
+  {
+    title: "Overflow Finder",
+    description:
+      "Identify overflowing elements and inspect them directly in Chrome DevTools.",
+    repo: "overflow-finder-extension",
+    storeUrl:
+      "https://chromewebstore.google.com/detail/overflow-finder-css-overf/hfjhjkmlanjaafbfolgjoikgbgodkjgl",
+  },
+  {
+    title: "Basic Color Picker",
+    description:
+      "Grab color codes or Tailwind classes from multiple points in a page.",
+    repo: "basic-color-picker",
+    storeUrl:
+      "https://chromewebstore.google.com/detail/basic-color-picker/knjkbicpmfoiiiiomjbjnlpfcoedmegd",
+  },
+];
+
+const earlier = [
+  {
+    title: "Flaurd",
+    description:
+      "A browser-based floor plan editor with support for STL exports.",
+    repo: "floorplaner",
+    Icon: GiMaze,
+    iconHover: "group-hover:text-blue-700 group-focus-within:text-blue-700",
+    url: "https://floor.gsme.dev/",
+    label: "View demo",
+    hover: "hover:text-blue-700 focus-visible:text-blue-700",
+  },
+  {
+    title: "Photo portfolio",
+    description:
+      "A few of my favorite photos I've taken over the last few years.",
+    repo: "PhotoPortfolio",
+    Icon: GiMonaLisa,
+    iconHover: "group-hover:text-green-700 group-focus-within:text-green-700",
+    url: "https://photo.gsme.dev/",
+    label: "View site",
+    hover: "hover:text-green-700 focus-visible:text-green-700",
+  },
+  {
+    title: "This site",
+    description: "My digital résumé. I try to update it every now and then.",
+    repo: "gsme.dev-v3",
+    Icon: GiDragonOrb,
+    iconHover: "group-hover:text-yellow-700 group-focus-within:text-yellow-700",
+    url: "https://v1.gsme.dev/",
+    label: "View v1",
+    hover: "hover:text-yellow-700 focus-visible:text-yellow-700",
+  },
+] as const;
+
+function repoLink({ title, repo }: { title: string; repo: string }) {
+  return {
+    href: `https://github.com/IsItGreg/${repo}`,
+    target: "_blank",
+    rel: "noreferrer",
+    "aria-label": `View repo for ${title} on GitHub`,
+  };
+}
+
+const card =
+  "rounded-xl border border-black bg-stone-100 p-4 transition-transform hover:shadow-lg motion-safe:hover:scale-105";
+const repoLabel =
+  "whitespace-nowrap group-hover:underline group-focus-visible:underline";
+const toolLink =
+  "whitespace-nowrap py-2.5 outline-offset-2 hover:text-orange-700 hover:underline focus-visible:text-orange-700 focus-visible:underline";
 
 export default function Projects() {
   return (
-    <div id="projects" className="bg-stone-100 px-5 py-32 sm:px-20">
+    <section
+      id="projects"
+      aria-labelledby="projects-heading"
+      className="bg-stone-100 px-5 py-20 sm:py-32 lg:px-20"
+    >
       <div className="flex flex-col items-center gap-2">
-        <div className="text-balance text-center text-4xl font-bold">
+        <h2
+          id="projects-heading"
+          className="text-balance text-center text-3xl font-bold sm:text-4xl"
+        >
           Some stuff I've made
-        </div>
-        <div className="h-1 w-40 rounded-sm bg-cyan-600 sm:w-56"></div>
+        </h2>
+        <div className="h-1 w-40 rounded-sm bg-cyan-600 sm:w-56" />
       </div>
-      <div className="mx-auto mt-20 flex max-w-3xl flex-col gap-4">
-        <Card
-          title="Flaurd"
-          description="Web app designed to make downloadable and 3D printable floor plans. Still has a bunch of bugs I need to fix, but it works."
-          icon={<GiMaze className="h-10 w-10" />}
-          color={{
-            iconHover: "group-hover:text-blue-700",
-            linkHover: "hover:text-blue-700",
-          }}
-          links={[
-            { url: "https://floor.gsme.dev/", text: "View demo" },
-            {
-              url: "https://github.com/IsItGreg/floorplaner",
-              text: "View code",
-            },
-          ]}
-        />
-        <Card
-          title="Paste-a-sauce"
-          description="Simple browser extension to save texts that you may want to copy to your clipboard later."
-          icon={<GiTomato className="h-10 w-10" />}
-          color={{
-            iconHover: "group-hover:text-red-700",
-            linkHover: "hover:text-red-700",
-          }}
-          links={[
-            {
-              url: "https://chromewebstore.google.com/detail/paste-a-sauce/cgadjcfhfbfbblhlfoejhokcmbbkcbpa",
-              text: "As a Chrome extension",
-            },
-            {
-              url: "https://addons.mozilla.org/en-GB/firefox/addon/paste-a-sauce/",
-              text: "As a Firefox add-on",
-            },
-            {
-              url: "https://github.com/IsItGreg/paste-a-sauce",
-              text: "View code",
-            },
-          ]}
-        />
-        <Card
-          title="Photo portfolio"
-          description="A site to showcase some of my favorite photographs that I've taken over the last few years."
-          icon={<GiMonaLisa className="h-10 w-10" />}
-          color={{
-            iconHover: "group-hover:text-green-700",
-            linkHover: "hover:text-green-700",
-          }}
-          links={[
-            { url: "https://photo.gsme.dev/", text: "View portfolio" },
-            {
-              url: "https://github.com/IsItGreg/PhotoPortfolio",
-              text: "View code",
-            },
-          ]}
-        />
-        <Card
-          title="This site"
-          description="Meant to be a digital version of my resume, I try to update it every now and then."
-          icon={<GiDragonOrb className="h-10 w-10" />}
-          color={{
-            iconHover: "group-hover:text-yellow-700",
-            linkHover: "hover:text-yellow-700",
-          }}
-          links={[
-            {
-              url: "#",
-              text: "This site!",
-            },
-            {
-              url: "https://v1.gsme.dev/",
-              text: "View v1",
-            },
-            {
-              url: "https://github.com/IsItGreg/gsme.dev-v3",
-              text: "View code",
-            },
-          ]}
-        />
-      </div>
-    </div>
-  );
-}
 
-function Card({
-  title,
-  description,
-  icon,
-  color,
-  links,
-}: {
-  title: string;
-  description: string;
-  icon: JSX.Element;
-  color: {
-    iconHover: string;
-    linkHover: string;
-  };
-  links: { url: string; text: string }[];
-}) {
-  return (
-    <div className="group z-0 rounded-xl border border-black bg-stone-100 p-4 transition-transform hover:scale-105 hover:shadow-lg">
-      <div className={`flex flex-row gap-4 `}>
-        <div className={`${color.iconHover}`}>{icon}</div>
-        <div className="flex w-full flex-col gap-4 md:gap-2">
-          <div>
-            <h1 className="text-lg font-medium">{title}</h1>
-            <p className="mt-4">{description}</p>
-          </div>
-          <div className="flex flex-col justify-end whitespace-nowrap text-right md:flex-row md:gap-4">
-            {links.map(({ url, text }) => (
+      <div className="mx-auto mt-10 max-w-3xl sm:mt-20">
+        <ul className="grid gap-4 sm:grid-cols-3">
+          {featured.map((project) => (
+            <li key={project.repo}>
               <a
-                key={url}
-                className={`hover:underline ${color.linkHover}`}
-                href={url}
+                {...repoLink(project)}
+                className={`${card} group grid h-full grid-cols-[1fr_auto] gap-2 outline-offset-4 sm:flex sm:flex-col sm:gap-3`}
               >
-                {text}
+                <div className="flex items-center gap-3 sm:flex-col sm:items-start md:flex-row md:items-center">
+                  <project.Icon
+                    aria-hidden="true"
+                    className={`size-10 shrink-0 ${project.iconHover}`}
+                  />
+                  <h3 className="text-lg font-medium">{project.title}</h3>
+                </div>
+                <p className="col-span-2 text-pretty">{project.description}</p>
+                <span
+                  className={`${repoLabel} ${project.hover} col-start-2 row-start-1 self-center text-sm sm:mt-auto sm:self-end sm:text-base`}
+                >
+                  View repo
+                </span>
               </a>
-            ))}
+            </li>
+          ))}
+        </ul>
+
+        <section
+          aria-labelledby="chrome-tools"
+          className={`${card} group/tools mt-4`}
+        >
+          <div className="flex items-center gap-3">
+            <GiToolbox
+              aria-hidden="true"
+              className="size-10 shrink-0 group-focus-within/tools:text-orange-700 group-hover/tools:text-orange-700"
+            />
+            <h3 id="chrome-tools" className="text-lg font-medium">
+              Chrome developer tools
+            </h3>
           </div>
-        </div>
+          <ul className="mt-2 divide-y divide-stone-300">
+            {chromeTools.map((tool) => (
+              <li
+                key={tool.repo}
+                className="relative grid items-center gap-x-3 pt-3 sm:grid-cols-[1fr_auto] sm:pb-2 sm:pt-0 md:grid-cols-[12rem_1fr_auto] md:py-0"
+              >
+                <span className="font-medium">{tool.title}</span>
+                <span className="sm:col-span-2 md:col-span-1">
+                  {tool.description}
+                </span>
+                <div className="flex justify-end gap-4 text-sm sm:col-start-2 sm:row-start-1 sm:text-base md:col-start-3">
+                  <a
+                    href={tool.storeUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`View ${tool.title} in the Chrome Web Store`}
+                    className={`${toolLink} after:absolute after:inset-0`}
+                  >
+                    View in store
+                  </a>
+                  <a {...repoLink(tool)} className={`${toolLink} relative`}>
+                    View repo
+                  </a>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section aria-labelledby="earlier-projects" className="mt-8">
+          <h3
+            id="earlier-projects"
+            className="flex items-center gap-4 text-lg font-medium after:h-px after:flex-1 after:bg-stone-300"
+          >
+            Earlier projects
+          </h3>
+          <ul className="mt-4 grid gap-4 sm:grid-cols-3">
+            {earlier.map((project) => (
+              <li
+                key={project.repo}
+                className="group flex flex-col gap-2 sm:gap-3"
+              >
+                <div className="flex items-center gap-3">
+                  <project.Icon
+                    aria-hidden="true"
+                    className={`size-10 shrink-0 ${project.iconHover}`}
+                  />
+                  <h4 className="text-lg font-medium">{project.title}</h4>
+                </div>
+                <p className="text-pretty">{project.description}</p>
+                <div className="mt-auto flex flex-wrap justify-end gap-x-4 text-sm leading-6 md:text-base">
+                  <a
+                    href={project.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`${project.label} for ${project.title}`}
+                    className={`${project.hover} py-2.5 outline-offset-2 hover:underline`}
+                  >
+                    {project.label}
+                  </a>
+                  <a
+                    {...repoLink(project)}
+                    className={`${project.hover} py-2.5 outline-offset-2 hover:underline`}
+                  >
+                    View repo
+                  </a>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
       </div>
-    </div>
+    </section>
   );
 }
