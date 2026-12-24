@@ -5,6 +5,7 @@ import About from "./components/about";
 import Work from "./components/work";
 import Projects from "./components/projects";
 import Contact from "./components/contact";
+import { PrivacyControls } from "./components/Analytics";
 
 export default function Home() {
   return (
@@ -15,6 +16,9 @@ export default function Home() {
       <Work />
       <Projects />
       <Contact />
+      <footer className="bg-stone-50">
+        <PrivacyControls />
+      </footer>
     </>
   );
 }

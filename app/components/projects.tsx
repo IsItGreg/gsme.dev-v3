@@ -44,6 +44,7 @@ const chromeTools = [
     title: "WCAG Contrast Checker",
     description: "Highlights text with low contrast.",
     repo: "wcag-contrast-checker",
+    analytics: "wcag",
     storeUrl:
       "https://chromewebstore.google.com/detail/wcag-contrast-checker/fgfjicgplmalpaclneggpdjjjdhoieip",
   },
@@ -52,6 +53,7 @@ const chromeTools = [
     description:
       "Identify overflowing elements and inspect them directly in Chrome DevTools.",
     repo: "overflow-finder-extension",
+    analytics: "overflow",
     storeUrl:
       "https://chromewebstore.google.com/detail/overflow-finder-css-overf/hfjhjkmlanjaafbfolgjoikgbgodkjgl",
   },
@@ -60,6 +62,7 @@ const chromeTools = [
     description:
       "Grab color codes or Tailwind classes from multiple points in a page.",
     repo: "basic-color-picker",
+    analytics: "picker",
     storeUrl:
       "https://chromewebstore.google.com/detail/basic-color-picker/knjkbicpmfoiiiiomjbjnlpfcoedmegd",
   },
@@ -71,6 +74,8 @@ const earlier = [
     description:
       "A browser-based floor plan editor with support for STL exports.",
     repo: "floorplaner",
+    analytics: "flaurd",
+    action: "demo",
     Icon: GiMaze,
     iconHover: "group-hover:text-blue-700 group-focus-within:text-blue-700",
     url: "https://floor.gsme.dev/",
@@ -82,6 +87,8 @@ const earlier = [
     description:
       "A few of my favorite photos I've taken over the last few years.",
     repo: "PhotoPortfolio",
+    analytics: "photo",
+    action: "portfolio",
     Icon: GiMonaLisa,
     iconHover: "group-hover:text-green-700 group-focus-within:text-green-700",
     url: "https://photo.gsme.dev/",
@@ -92,6 +99,8 @@ const earlier = [
     title: "This site",
     description: "My digital résumé. I try to update it every now and then.",
     repo: "gsme.dev-v3",
+    analytics: "site",
+    action: "v1",
     Icon: GiDragonOrb,
     iconHover: "group-hover:text-yellow-700 group-focus-within:text-yellow-700",
     url: "https://v1.gsme.dev/",
@@ -100,8 +109,17 @@ const earlier = [
   },
 ] as const;
 
-function repoLink({ title, repo }: { title: string; repo: string }) {
+function repoLink({
+  title,
+  repo,
+  analytics = repo,
+}: {
+  title: string;
+  repo: string;
+  analytics?: string;
+}) {
   return {
+    "data-gsme-link": `${analytics}/code`,
     href: `https://github.com/IsItGreg/${repo}`,
     target: "_blank",
     rel: "noreferrer",
@@ -185,6 +203,7 @@ export default function Projects() {
                 <div className="flex justify-end gap-4 text-sm sm:col-start-2 sm:row-start-1 sm:text-base md:col-start-3">
                   <a
                     href={tool.storeUrl}
+                    data-gsme-link={`${tool.analytics}/chrome`}
                     target="_blank"
                     rel="noreferrer"
                     aria-label={`View ${tool.title} in the Chrome Web Store`}
@@ -225,6 +244,7 @@ export default function Projects() {
                 <div className="mt-auto flex flex-wrap justify-end gap-x-4 text-sm leading-6 md:text-base">
                   <a
                     href={project.url}
+                    data-gsme-link={`${project.analytics}/${project.action}`}
                     target="_blank"
                     rel="noreferrer"
                     aria-label={`${project.label} for ${project.title}`}

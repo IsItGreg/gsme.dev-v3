@@ -10,6 +10,7 @@ export default function Contact() {
       <div className="flex flex-row items-center justify-center gap-8 pt-20 text-lg">
         <a
           href="https://www.linkedin.com/in/greg-smelkov/"
+          data-gsme-link="contact/linkedin"
           target="_blank"
           className="flex w-fit flex-row items-center gap-2 rounded-lg border border-blue-700 p-2 transition-all duration-300 ease-in-out hover:scale-105 hover:bg-blue-700 hover:text-white hover:shadow-lg"
         >
@@ -18,6 +19,7 @@ export default function Contact() {
         </a>
         <a
           href="mailto:hello@gsme.dev"
+          data-gsme-link="contact/email"
           target="_blank"
           className="flex w-fit flex-row items-center gap-2 rounded-lg border border-yellow-700 p-2 transition-all duration-300 ease-in-out hover:scale-105 hover:bg-yellow-700 hover:text-white hover:shadow-lg"
         >
