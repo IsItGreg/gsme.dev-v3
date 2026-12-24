@@ -24,6 +24,10 @@ export function PrivacyControls() {
       <div className="mt-4 space-y-3">
         <p>
           I count visits and selected link clicks to improve this portfolio.
+          I estimate time in each section while this tab is visible, up to
+          five minutes without input. The 30 seconds after an interaction
+          count as active time. I save totals without keystrokes, pointer
+          positions or recordings.
           I only measure traffic that Cloudflare locates in one of the 50 US
           states. A Global Privacy Control signal or an opt-out preference
           turns off measurement.
@@ -44,7 +48,8 @@ export function PrivacyControls() {
           JavaScript. Those totals have no browser IDs, so I can’t remove an
           individual visit from them. I remove analytics after 90 days at the
           next daily cleanup. Cloudflare processes requests and keeps database
-          recovery history. GitHub Pages records IP addresses for security.
+          recovery history. Cloudflare may run separate performance measurements
+          outside these controls. GitHub Pages records IP addresses for security.
         </p>
         <p>
           Opting out clears your ID and saves your choice in local storage and
