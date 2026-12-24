@@ -23,22 +23,33 @@ export function PrivacyControls() {
       </summary>
       <div className="mt-4 space-y-3">
         <p>
-          I count visits and selected link clicks to improve this portfolio. I
-          skip analytics if you opt out or your browser sends Global Privacy
-          Control. Otherwise, Cloudflare checks your approximate location. I
-          only count visits that resolve to one of the 50 US states.
+          I count visits and selected link clicks to improve this portfolio.
+          I only measure traffic that Cloudflare locates in one of the 50 US
+          states. A Global Privacy Control signal or an opt-out preference
+          turns off measurement.
         </p>
         <p>
           This site saves a random ID in your browser to recognize repeat visits
           for up to 90 days. I replace expired IDs on the next eligible visit.
-          My private dashboard groups visit times, broad referral sources and
-          selected project and contact clicks under a derived ID. It does not
-          identify you by name. I remove activity after 90 days at the next
-          daily cleanup. Cloudflare processes requests and keeps database
-          recovery history. GitHub Pages also records IP addresses for security.
+          My private dashboard groups visit times, referral categories and
+          selected clicks under a derived ID. Cloudflare uses your IP address
+          to estimate your city, state, metro area and time zone and identify
+          your network provider and network number. I save those estimates
+          with each pageview. I don’t save your IP address, coordinates or full
+          referring URL in my analytics database.
         </p>
         <p>
-          Opting out saves a preference here and clears the ID. To delete
+          When Cloudflare serves this page, I also count successful page
+          requests by day, city, state and referral category, even without
+          JavaScript. Those totals have no browser IDs, so I can’t remove an
+          individual visit from them. I remove analytics after 90 days at the
+          next daily cleanup. Cloudflare processes requests and keeps database
+          recovery history. GitHub Pages records IP addresses for security.
+        </p>
+        <p>
+          Opting out clears your ID and saves your choice in local storage and
+          a preference cookie. The server needs that cookie or a Global
+          Privacy Control signal to skip future requests. To delete
           activity for the current ID, choose deletion before opting out or
           clearing site data. I cannot look up previous IDs from this browser
           once they have been cleared or replaced.
