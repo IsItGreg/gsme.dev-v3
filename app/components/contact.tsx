@@ -27,12 +27,6 @@ export default function Contact() {
           <span>Email</span>
         </a>
       </div>
-      <a
-        href="/privacy/"
-        className="mx-auto mt-6 block w-fit text-sm text-stone-600 underline underline-offset-4 hover:text-cyan-700"
-      >
-        Privacy
-      </a>
       <div className="absolute bottom-0 right-16 sm:right-32">
         <a
           href="/#"
