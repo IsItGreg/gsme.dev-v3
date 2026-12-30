@@ -15,9 +15,8 @@ const featured = [
       "A small Mac app to differentiate applications in Mission Control with colors and icons.",
     repo: "mission-colors",
     Icon: GiDirectionSigns,
-    iconHover:
-      "group-hover:text-indigo-600 group-focus-visible:text-indigo-600",
-    hover: "group-hover:text-indigo-700 group-focus-visible:text-indigo-700",
+    iconHover: "group-hover:text-indigo-600 group-focus-within:text-indigo-600",
+    hover: "hover:text-indigo-700 focus-visible:text-indigo-700",
   },
   {
     title: "Gregular Ledger",
@@ -25,17 +24,19 @@ const featured = [
       "A local budgeting tool designed around my preferred approach to tracking finances.",
     repo: "gregular-ledger",
     Icon: GiPiggyBank,
-    iconHover: "group-hover:text-pink-500 group-focus-visible:text-pink-500",
-    hover: "group-hover:text-pink-700 group-focus-visible:text-pink-700",
+    iconHover: "group-hover:text-pink-500 group-focus-within:text-pink-500",
+    hover: "hover:text-pink-700 focus-visible:text-pink-700",
   },
   {
     title: "ShiftView",
     description:
       "Inspired by Arc's Peek, with link previews for Dia and Chrome that keep you signed in.",
     repo: "shiftview",
+    storeUrl:
+      "https://chromewebstore.google.com/detail/shiftview/odinjclhjemjbckjnkhhfniicnkfdgig",
     Icon: GiPeriscope,
-    iconHover: "group-hover:text-cyan-700 group-focus-visible:text-cyan-700",
-    hover: "group-hover:text-cyan-700 group-focus-visible:text-cyan-700",
+    iconHover: "group-hover:text-cyan-700 group-focus-within:text-cyan-700",
+    hover: "hover:text-cyan-700 focus-visible:text-cyan-700",
   },
 ] as const;
 
@@ -109,15 +110,14 @@ const earlier = [
   },
 ] as const;
 
-function repoLink({
-  title,
-  repo,
-  analytics = repo,
-}: {
+type Project = {
   title: string;
   repo: string;
   analytics?: string;
-}) {
+  storeUrl?: string;
+};
+
+function repoLink({ title, repo, analytics = repo }: Project) {
   return {
     "data-gsme-link": `${analytics}/code`,
     href: `https://github.com/IsItGreg/${repo}`,
@@ -129,10 +129,40 @@ function repoLink({
 
 const card =
   "rounded-xl border border-black bg-stone-100 p-4 transition-transform hover:shadow-lg motion-safe:hover:scale-105";
-const repoLabel =
-  "whitespace-nowrap group-hover:underline group-focus-visible:underline";
-const toolLink =
-  "whitespace-nowrap py-2.5 outline-offset-2 hover:text-orange-700 hover:underline focus-visible:text-orange-700 focus-visible:underline";
+
+function ProjectLinks({
+  project,
+  className,
+}: {
+  project: Project;
+  className: string;
+}) {
+  const link = `whitespace-nowrap outline-offset-2 hover:underline focus-visible:underline ${className}`;
+  const stretch = "after:absolute after:inset-0";
+
+  return (
+    <>
+      {project.storeUrl && (
+        <a
+          href={project.storeUrl}
+          data-gsme-link={`${project.analytics ?? project.repo}/chrome`}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={`View ${project.title} in the Chrome Web Store`}
+          className={`${link} ${stretch}`}
+        >
+          View in store
+        </a>
+      )}
+      <a
+        {...repoLink(project)}
+        className={`${link} ${project.storeUrl ? "relative" : stretch}`}
+      >
+        View repo
+      </a>
+    </>
+  );
+}
 
 export default function Projects() {
   return (
@@ -154,25 +184,30 @@ export default function Projects() {
       <div className="mx-auto mt-10 max-w-3xl sm:mt-20">
         <ul className="grid gap-4 sm:grid-cols-3">
           {featured.map((project) => (
-            <li key={project.repo}>
-              <a
-                {...repoLink(project)}
-                className={`${card} group grid h-full grid-cols-[1fr_auto] gap-2 outline-offset-4 sm:flex sm:flex-col sm:gap-3`}
+            <li
+              key={project.repo}
+              className={`${card} group relative grid grid-cols-[1fr_auto] gap-2 sm:flex sm:flex-col sm:gap-3`}
+            >
+              <div className="flex items-center gap-3 sm:flex-col sm:items-start md:flex-row md:items-center">
+                <project.Icon
+                  aria-hidden="true"
+                  className={`size-10 shrink-0 ${project.iconHover}`}
+                />
+                <h3 className="text-lg font-medium">{project.title}</h3>
+              </div>
+              <p className="col-span-2 text-pretty">{project.description}</p>
+              <div
+                className={`flex text-sm sm:mt-auto sm:self-end ${
+                  "storeUrl" in project
+                    ? "col-span-2 flex-wrap justify-end gap-4 sm:max-md:-mx-1 sm:max-md:gap-x-2 md:text-base"
+                    : "col-start-2 row-start-1 self-center sm:text-base"
+                }`}
               >
-                <div className="flex items-center gap-3 sm:flex-col sm:items-start md:flex-row md:items-center">
-                  <project.Icon
-                    aria-hidden="true"
-                    className={`size-10 shrink-0 ${project.iconHover}`}
-                  />
-                  <h3 className="text-lg font-medium">{project.title}</h3>
-                </div>
-                <p className="col-span-2 text-pretty">{project.description}</p>
-                <span
-                  className={`${repoLabel} ${project.hover} col-start-2 row-start-1 self-center text-sm sm:mt-auto sm:self-end sm:text-base`}
-                >
-                  View repo
-                </span>
-              </a>
+                <ProjectLinks
+                  project={project}
+                  className={`-my-2 py-2 ${project.hover}`}
+                />
+              </div>
             </li>
           ))}
         </ul>
@@ -201,19 +236,10 @@ export default function Projects() {
                   {tool.description}
                 </span>
                 <div className="flex justify-end gap-4 text-sm sm:col-start-2 sm:row-start-1 sm:text-base md:col-start-3">
-                  <a
-                    href={tool.storeUrl}
-                    data-gsme-link={`${tool.analytics}/chrome`}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={`View ${tool.title} in the Chrome Web Store`}
-                    className={`${toolLink} after:absolute after:inset-0`}
-                  >
-                    View in store
-                  </a>
-                  <a {...repoLink(tool)} className={`${toolLink} relative`}>
-                    View repo
-                  </a>
+                  <ProjectLinks
+                    project={tool}
+                    className="py-2.5 hover:text-orange-700 focus-visible:text-orange-700"
+                  />
                 </div>
               </li>
             ))}
